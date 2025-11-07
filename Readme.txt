@@ -15,6 +15,9 @@ or for SIMD instructions in BLAKE3 lib (AVX2, SSE4.1 Blake3 choose by itself):
 
 cmake -S ./ -B ./build -DUSE_SS41_AVX2_SIMD=ON -DCMAKE_BUILD_TYPE=Release
 
+for debug prints, define DEBUG_INFO:
+cmake -S ./ -B ./build -DUSE_SS41_AVX2_SIMD=ON -DCMAKE_BUILD_TYPE=Release -DDEBUG_INFO=1
+
 then: cmake --build build
 
 

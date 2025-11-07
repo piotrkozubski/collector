@@ -53,13 +53,14 @@ void ArchiveUnpacker::process()
         }
         size_t fileSize = *(reinterpret_cast<size_t*>(header.data() + offset));
 
-
+#if DEBUG_INFO
         std::cout << " headerSize = " << headerSize << "\n";
         std::cout << " nameLen = " << nameLen << "\n";
         std::cout << " name = " << name << "\n";
         std::cout << " originNameLen = " << originNameLen << "\n";
         std::cout << " originName = " << originName << "\n";
         std::cout << " fileSize = " << fileSize << "\n";
+#endif
 
         std::filesystem::path fullPath(std::string(_path) + "/" + name);
         std::filesystem::create_directories(fullPath.parent_path());
@@ -109,6 +110,8 @@ void readToFile(Collector::Decompressor& _dec, std::ofstream& outFile, size_t fi
         }
         totalRead += bytesRead;
     }
+#if DEBUG_INFO
     std::cout << "readToFile finished: " << totalRead << " / " << fileSize << " bytes\n";
+#endif
 }
 }

@@ -11,8 +11,6 @@
 #include "hash.hpp"
 #include "threadpool.hpp"
 
-#define DEBUG 1
-
 namespace
 {
 constexpr auto maxFileCount = 1048576;
@@ -30,7 +28,7 @@ bool compareFiles(const std::filesystem::path& a, const std::filesystem::path& b
                   size_t bufSize = 2 * 1024 * 1024);
 void delegateComputeHash(const Collector::FileEntry& file, HashGroups& hashGroups, bool multiThread);
 
-#if DEBUG
+#if DEBUG_INFO
 void printSizeGroupsDebug(const Collector::SizeGroups& sizeGroups);
 void printHashGroupsMetaDataDebug(const HashGroups hashGroups,
                                   const Collector::MetaData metaData);
@@ -60,7 +58,7 @@ SizeGroups createSizeGroups(const std::string& dir)
     }
     assert(sizeGroups.size() > 0);
 
-#if DEBUG
+#if DEBUG_INFO
     printSizeGroupsDebug(sizeGroups);
 #endif
 
@@ -125,7 +123,7 @@ MetaData createMetaData(const SizeGroups& sizeGroups, bool multiThread)
         threadPool.wait();
     }
 
-#if DEBUG
+#if DEBUG_INFO
     printHashGroupsMetaDataDebug(hashGroups, metaData);
 #endif
 
@@ -177,10 +175,12 @@ bool compareFiles(const std::filesystem::path& a, const std::filesystem::path& b
     {
         return false;
     }
+#if DEBUG_INFO
+    std::cout << "Comparing " << a << " with " << b << "\n";
+#endif
 
     std::vector<char> bufA(bufSize);
     std::vector<char> bufB(bufSize);
-    std::cout << "Comparing " << a << " with " << b << "\n";
     while (fa && fb)
     {
         fa.read(bufA.data(), bufSize);
@@ -220,7 +220,7 @@ void delegateComputeHash(const Collector::FileEntry& file, HashGroups& hashGroup
     }
 }
 
-#if DEBUG
+#if DEBUG_INFO
 void printSizeGroupsDebug(const Collector::SizeGroups& sizeGroups)
 {
     std::cout << "sizeGrups size = " << sizeGroups.size() << "\n";

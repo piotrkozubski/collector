@@ -53,8 +53,10 @@ void ArchivePacker::process()
                 sizeof(originNameLen) + originNameLen +
                 sizeof(entry.fileSize);
 
+#if DEBUG_INFO
         std::cout << "base dir = " << _baseDir << ": "
                 << name << ", " << originName << ", " << entry.fileSize << "\n";
+#endif
 
         header.resize(headerSize);
         std::memcpy(header.data(), &headerSize, sizeof(headerSize));
