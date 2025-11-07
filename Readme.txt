@@ -3,7 +3,8 @@ must be present in the environment:
 1) c++ compiler - tested on g++ (Debian 12.2.0-14+deb12u1) 12.2.0,
 2) blake3 lib   - should be fetched automatically by cmake from
                   github repository during building,
-3) zstd lib installed
+                  tested with version 1.8.2,
+3) zstd lib installed - tested with version 1.5.4
 
 
 
